@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lambda@Edge Hello World</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+        #response {
+            background-color: #f4f4f4;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 20px;
+            margin-top: 20px;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+    <h1>Lambda@Edge Viewer Request</h1>
+    <button onclick="fetchLambdaResponse()">Call Lambda@Edge</button>
+    <div id="response">Click the button to invoke Lambda@Edge...</div>
+
+    <script>
+        async function fetchLambdaResponse() {
+            const responseDiv = document.getElementById("response");
+            responseDiv.textContent = "Loading...";
+
+            try {
+                const response = await fetch("/lambda", {
+                    method: "GET",
+                    headers: { "Accept": "application/json" }
+                });
+
+                const data = await response.json();
+                responseDiv.textContent = JSON.stringify(data, null, 2);
+            } catch (error) {
+                responseDiv.textContent = `Error: ${error.message}`;
+            }
+        }
+    </script>
+</body>
+</html>
